@@ -221,3 +221,33 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 });
+
+
+// Bloquear acesso aos Relatórios para operadores
+const usuarioLogado = JSON.parse(
+    sessionStorage.getItem('usuarioLogado') || 'null'
+);
+
+if (usuarioLogado?.tipo === 'operador') {
+
+    const linkRelatorios = document.querySelector(
+        'a[href="relatorio.html"]'
+    );
+
+    if (linkRelatorios) {
+        linkRelatorios.addEventListener('click', (event) => {
+            event.preventDefault();
+
+            Swal.fire({
+                icon: 'warning',
+                title: 'Acesso Restrito',
+                text: 'Seu perfil não possui permissão para acessar os Relatórios.',
+                confirmButtonText: 'Entendi',
+                confirmButtonColor: '#ff6b00',
+                background: '#1e293b',
+                color: '#ffffff'
+            });
+        });
+    }
+}
+

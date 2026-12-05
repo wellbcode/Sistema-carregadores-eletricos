@@ -2306,11 +2306,13 @@ html {
     transition: .2s ease;
 }
 
+
 /* Proprietário */
 .tabela-res td:nth-child(2)::before {
     font-family: "bootstrap-icons";
-    content: "\F4D7"; /* People circle */
+    content: "\F4D7";
     font-size: 15px;
+    color: #2563EB; /* Azul, conceito:Identificação */
     margin-right: 6px;
     vertical-align: middle;
 }
@@ -2318,9 +2320,9 @@ html {
 /* Cargo */
 .tabela-res td:nth-child(3)::before {
     font-family: "bootstrap-icons";
-    content: "\F4D2"; /* Person badge */
+    content: "\F4D2";
     font-size: 15px;
-    color: var(--primary);
+    color: var(--primary);/* Laranja, conceito: Profissional */
     margin-right: 6px;
     vertical-align: middle;
 }
@@ -2328,88 +2330,89 @@ html {
 /* Funcional */
 .tabela-res td:nth-child(4)::before {
     font-family: "bootstrap-icons";
-    content: "\F8C8"; /* Person vcard fill */
+    content: "\F8C8";
     font-size: 15px;
-    color: var(--tema);
+    color: #0891B2; /* Ciano, conceito: Identificação funcional */
     margin-right: 6px;
     vertical-align: middle;
 }
 
-/* manobrista */
-.tabela-res td:nth-child(5)::before{
+/* Manobrista entrada */
+.tabela-res td:nth-child(5)::before {
     font-family: "bootstrap-icons";
-    content: "\F881"; /*Ev front */
+    content: "\F881";
     font-size: 15px;
-    color: var(--danger);
+    color: #EA580C; /* Laranja, conceito: Operação */
     margin-right: 6px;
     vertical-align: middle;
 }
- .tabela-res td:nth-child(6)::before{
+
+/* Manobrista saída */
+.tabela-res td:nth-child(6)::before {
     font-family: "bootstrap-icons";
-    content: "\F880"; /* Ev front fill */
+    content: "\F880";
     font-size: 15px;
-    color: var(--success);
+    color: #16A34A; /* Verde, conceito: Energia limpa */
     margin-right: 6px;
     vertical-align: middle;
 }
 
-
-/* PRISMA */
+/* Prisma */
 .tabela-res td:nth-child(7)::before {
     font-family: "bootstrap-icons";
-    content: "\F44E"; /* Key fill */
+    content: "\F44E";
     font-size: 15px;
-    color: var(--cor-css);
+    color: #6366F1;  /* Roxo azulado, conceito: Identificação */
     margin-right: 6px;
     vertical-align: middle;
 }
 
-/* ESTAÇÃO */
+/* Estação */
 .tabela-res td:nth-child(8)::before {
     font-family: "bootstrap-icons";
-    content: "\F83A"; /* EV station */
+    content: "\F83A";
     font-size: 14px;
-    color: #003B5C;
+    color: #003B5C; /* Azul petróleo escuro, conceito: Tecnologia */
     margin-right: 6px;
     vertical-align: middle;
 }
 
-/* TORRE */
+/* Torre */
 .tabela-res td:nth-child(9)::before {
     font-family: "bootstrap-icons";
-    content: "\F87D"; /* building */
+    content: "\F87D";
     font-size: 14px;
-    color: #003B5C;
+    color: #0F766E; /*Azul petróleo, conceito: estrutura */
     margin-right: 6px;
     vertical-align: middle;
 }
 
-/* PISO */
+/* Piso */
 .tabela-res td:nth-child(10)::before {
     font-family: "bootstrap-icons";
-    content: "\f3e8"; /* geo-fill */
+    content: "\f3e8";
     font-size: 14px;
-    color: var(--tema);
+    color: var(--danger); /* Vermelho, conceito: localização */
     margin-right: 6px;
     vertical-align: middle;
 }
 
-/* DATA */
+/* Data */
 .tabela-res td:nth-child(11)::before {
     font-family: "bootstrap-icons";
-    content: "\F214"; /* Calendar3 */
+    content: "\F214";
     font-size: 14px;
-    color: #003B5C;
+    color: #3B82F6;  /* Azul, conceito: Calendário */
     margin-right: 6px;
     vertical-align: middle;
 }
 
-/* DIA */
+/* Dia */
 .tabela-res td:nth-child(12)::before {
     font-family: "bootstrap-icons";
-    content: "\F214"; /* Calendar3 */
+    content: "\F214";
     font-size: 14px;
-    color: #003B5C;
+    color: #3B82F6; /* Azul, conceito: Calendário */
     margin-right: 6px;
     vertical-align: middle;
 }
@@ -2417,9 +2420,9 @@ html {
 /* Hora chegada */
 .tabela-res td:nth-child(13)::before {
     font-family: "bootstrap-icons";
-    content: "\F293"; /* Clock */
+    content: "\F293";
     font-size: 14px;
-    color: #64748b;
+    color: #64748B; /* Cinza azulado, conceito: Tempo */
     margin-right: 6px;
     vertical-align: middle;
 }
@@ -2427,9 +2430,9 @@ html {
 /* Hora carga */
 .tabela-res td:nth-child(15)::before {
     font-family: "bootstrap-icons";
-    content: "\F292"; /* Clock history */
+    content: "\F292";
     font-size: 14px;
-    color: #64748b;
+    color: #0891B2; /* Ciano, conceito: energia sendo utilizada */
     margin-right: 6px;
     vertical-align: middle;
 }
@@ -2437,35 +2440,19 @@ html {
 /* Hora final */
 .tabela-res td:nth-child(17)::before {
     font-family: "bootstrap-icons";
-    content: "\F291"; /* Clock fill */
+    content: "\F291";
     font-size: 14px;
-    color: #64748b;
+    color: #16A34A; /* Verde, conceito: processo concluído */
     margin-right: 6px;
     vertical-align: middle;
 }
 
-/* .tabela-res td:nth-child(7),
-.tabela-res td:nth-child(8),
-.tabela-res td:nth-child(9),
-.tabela-res td:nth-child(10),
-.tabela-res td:nth-child(14),
-.tabela-res td:nth-child(13),
-.tabela-res td:nth-child(15),
-.tabela-res td:nth-child(17),
-.tabela-res td:nth-child(16),
-.tabela-res td:nth-child(18),
-.tabela-res td:nth-child(19),
-.tabela-res td:nth-child(20) {
-    font-weight: 600;
-    color: #334155;
-} */
-
 /* Tempo espera */
 .tabela-res td:nth-child(14)::before {
     font-family: "bootstrap-icons";
-    content: "\F41F"; /* Calendar3 */
+    content: "\F41F"; 
     font-size: 14px;
-    color: var(--primary);
+    color: var(--primary); /* Laranja, conceito: carga em andamento */
     margin-right: 6px;
     vertical-align: middle;
 }
@@ -2475,7 +2462,7 @@ html {
     font-family: "bootstrap-icons";
     content: "\F185"; /* Battery charging */
     font-size: 20px;
-    color: var(--danger);
+    color: var(--danger); /* Vermelho, conceito: carga em andamento */
     margin-right: 6px;
     vertical-align: middle;
 }
@@ -2485,7 +2472,7 @@ html {
     font-family: "bootstrap-icons";
     content: "\F186"; /* Battery full */
     font-size: 20px;
-    color: var(--success);
+    color: var(--success); /* Verde, conceito: carga completa */
     margin-right: 6px;
     vertical-align: middle;
 }
@@ -2509,6 +2496,22 @@ html {
     margin-right: 6px;
     vertical-align: middle;
 }
+
+/* .tabela-res td:nth-child(7),
+.tabela-res td:nth-child(8),
+.tabela-res td:nth-child(9),
+.tabela-res td:nth-child(10),
+.tabela-res td:nth-child(14),
+.tabela-res td:nth-child(13),
+.tabela-res td:nth-child(15),
+.tabela-res td:nth-child(17),
+.tabela-res td:nth-child(16),
+.tabela-res td:nth-child(18),
+.tabela-res td:nth-child(19),
+.tabela-res td:nth-child(20) {
+    font-weight: 600;
+    color: #334155;
+} */
 
 /* ================= Pesquisa do Histórico ================= */
 .campo-busca-historico {

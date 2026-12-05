@@ -1,8 +1,33 @@
-
 /* =========================================
 // MINHA CONTA
 ========================================= */
 document.addEventListener("DOMContentLoaded", carregarMinhaConta);
+
+/* =========================
+// verificação de permissão 
+============================= */
+async function permitirAcaoAdministrativa() {
+
+    const usuario = JSON.parse(
+        sessionStorage.getItem("usuarioLogado") || "null"
+    );
+
+    if (usuario?.tipo !== "operador") {
+        return true;
+    }
+
+    await Swal.fire({
+        icon: "warning",
+        title: "Acesso restrito",
+        text: "Seu perfil não tem permissão para acessar esta funcionalidade.",
+        confirmButtonText: 'Entendi',
+        confirmButtonColor: '#ff6b00',
+        background: '#1e293b',
+        color: '#ffffff'
+    });
+
+    return false;
+}
 
 async function carregarMinhaConta() {
 
@@ -335,12 +360,10 @@ function configurarGerenciamentoPin(usuario) {
     atualizarStatusPin();
 }
 
-
 /* =========================================
    BACKUP E DADOS
    EXPORTAÇÃO DO BACKUP
 ========================================= */
-
 // Converte arquivos e fotos para Base64
 function converterArquivoParaBackup(arquivo) {
 
@@ -400,6 +423,8 @@ async function buscarFotosParaBackup() {
 
 // Exporta todos os dados do sistema
 async function exportarBackup() {
+
+    if (!(await permitirAcaoAdministrativa())) return;
 
     try {
 
@@ -500,12 +525,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-
 /* =========================================
    BACKUP E DADOS
    IMPORTAÇÃO DO BACKUP
 ========================================= */
-
 // Converte os dados Base64 novamente em Blob
 function converterBackupParaArquivo(arquivo) {
 
@@ -601,7 +624,6 @@ function validarBackup(backup) {
     return fotosPreparadas;
 }
 
-
 // Substitui as fotos do IndexedDB pelas fotos do backup
 async function restaurarFotosBackup(fotos) {
 
@@ -642,6 +664,8 @@ async function restaurarFotosBackup(fotos) {
 
 // Importa os dados do arquivo selecionado
 async function importarBackup(arquivo) {
+
+    if (!(await permitirAcaoAdministrativa())) return;
 
     try {
 
@@ -824,7 +848,6 @@ async function importarBackup(arquivo) {
     }
 }
 
-
 // Eventos dos botões de importação
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -833,7 +856,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!btnImportar || !arquivoBackup) return;
 
-    btnImportar.addEventListener("click", () => {
+    btnImportar.addEventListener("click", async () => {
+
+        if (!(await permitirAcaoAdministrativa())) return;
+
         arquivoBackup.click();
     });
 
@@ -863,11 +889,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-
 /* =========================================
    VERIFICAÇÃO DE INTEGRIDADE DOS DADOS
 ========================================= */
 async function verificarIntegridadeDados() {
+
+    if (!(await permitirAcaoAdministrativa())) return;
 
     const problemas = [];
     let totalPerfis = 0;
@@ -1182,11 +1209,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-
 /* =========================================
    INFORMAÇÕES DE ARMAZENAMENTO
 ========================================= */
-
 // Formata bytes para uma leitura mais amigável
 function formatarTamanho(bytes) {
 
@@ -1206,6 +1231,8 @@ function formatarTamanho(bytes) {
 
 // Exibe informações sobre os dados armazenados
 async function exibirInformacoesArmazenamento() {
+
+    if (!(await permitirAcaoAdministrativa())) return;
 
     try {
 
