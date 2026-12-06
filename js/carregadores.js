@@ -1407,6 +1407,7 @@ function mostrarNotificacaoLembrete(registro, mensagem) {
     }
 }
 
+// =====================================================
 // CRIAR LEMBRETE
 // =====================================================
 function confirmarLembrete(id) {
@@ -1682,24 +1683,54 @@ function montarListaLembretes() {
 }
 
 window.confirmarLembrete = confirmarLembrete;
-
 // =====================================================
 // ATUALIZAR CONTADORES: SOMENTE NÃO LIDOS
 // =====================================================
+// function atualizarLembretes() {
+//     const quantidade = lembretes.filter(
+//         lembrete => !lembrete.lido
+//     ).length;
+//     const badgeTopbar =
+//         document.getElementById("badgeNotificacoes");
+//     const badgeSidebar =
+//         document.getElementById("badgeAlertas");
+//     [badgeTopbar, badgeSidebar].forEach(badge => {
+//         if (!badge) return;
+//         badge.textContent = quantidade;
+//         badge.style.display = quantidade > 0 ? "flex" : "none";
+//     });
+// }
+
+
 function atualizarLembretes() {
-    const quantidade = lembretes.filter(
-        lembrete => !lembrete.lido
-    ).length;
+
+    const usuario = JSON.parse(
+        sessionStorage.getItem('usuarioLogado') || 'null'
+    );
+
+    const autenticado = usuario?.autenticado === true;
+
+    const quantidade = autenticado
+        ? lembretes.filter(lembrete => !lembrete.lido).length
+        : 0;
+
     const badgeTopbar =
         document.getElementById("badgeNotificacoes");
+
     const badgeSidebar =
         document.getElementById("badgeAlertas");
+
     [badgeTopbar, badgeSidebar].forEach(badge => {
+
         if (!badge) return;
+
         badge.textContent = quantidade;
         badge.style.display = quantidade > 0 ? "flex" : "none";
+
     });
 }
+
+
 window.addEventListener("DOMContentLoaded", () => {
     const linkAlertas =
         document.getElementById("linkAlertas");

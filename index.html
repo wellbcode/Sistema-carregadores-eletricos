@@ -10,7 +10,6 @@
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="responsivo.css">
     <link rel="shortcut icon" href="img/charge2.png" type="image/x-icon">
     <title>Carregadores Elétricos</title>
 </head>
@@ -84,11 +83,16 @@
                     <i class="bi bi-gear"></i>
                     <span>Configurações</span>
                 </a>
+
+                <a href="#linkSair">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Sair</span>
+                </a>
             </nav>
 
             <!-- Botão sair -->
-            <button class="btn-logout enviar">
-                <i class="bi bi-box-arrow-right"></i>
+            <button class="btn-logout enviar" id="linkSair">
+                <i class="bi bi-box-arrow-left"></i>
                 <span></span>
                 <span></span>
                 <span></span>
@@ -115,7 +119,7 @@
                     </button>
                     <div class="welcome">
                         <h1 id="nomeUsuario">Olá,<span>!</span>👋</h1>
-                        <p>“Tenha uma visão completa da operação em um só lugar.”</p>
+                        <p>“Tenha uma visão completa da operação.”</p>
                     </div>
                 </div>
 
@@ -140,6 +144,12 @@
                 </div>
 
                 <div class="topbar-right">
+                    <button class="btn-acessibilidade"  
+                    aria-label="Abrir opções de acessibilidade"
+                    aria-expanded="false">
+                        <i class="bi bi-universal-access"></i>
+                    </button>
+
                     <button class="notification" id="btnNotificacoes">
                         <i class="bi bi-bell"></i>
                         <span class="notification-badge" id="badgeNotificacoes">0</span>
@@ -209,7 +219,7 @@
                     <hr class="operacao-divider">
 
                     <!-- ======== Abertura de Recarga ============= -->
-                    <h4 class="subtitulo-recarga">        
+                    <h4 class="subtitulo-recarga">Abertura de Recarga       
                         <i class="bi bi-battery low"></i>
                         <i class="bi bi-battery-charging charging"></i>
                         <i class="bi bi-battery-half half"></i>
@@ -1862,6 +1872,7 @@
     </script>
     
     <!-- ====================== Scripts ======================== -->
+    <script src="js/autenticacao.js"></script>
     <script src="js/acessibilidade.js"></script>
     <script src="js/pin.js"></script>
     <script src="js/fotos-perfis.js"></script>

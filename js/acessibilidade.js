@@ -53,3 +53,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+const btnAcessibilidade = document.querySelector('.btn-acessibilidade');
+const painelAcessibilidade = document.querySelector('.topbar > .acessibilidade');
+
+btnAcessibilidade?.addEventListener('click', () => {
+    const aberto = painelAcessibilidade.classList.toggle('active');
+
+    btnAcessibilidade.setAttribute('aria-expanded', aberto);
+});

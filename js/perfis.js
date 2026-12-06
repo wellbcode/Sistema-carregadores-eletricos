@@ -905,8 +905,12 @@ function criarCardPerfil(perfil) {
         event.stopPropagation();
 
         const resultado = await Swal.fire({
+            icon: 'question',
             title: 'Editar perfil',
             text: `O que deseja fazer com o perfil de ${perfil.nome}?`,
+            background: '#1e293b',
+            color: '#ffffff',
+
             input: 'radio',
             inputOptions: {
                 foto: 'Trocar foto',
@@ -923,11 +927,22 @@ function criarCardPerfil(perfil) {
             didOpen: () => {
                 const popup = Swal.getPopup();
 
-                const opcoes = popup.querySelectorAll(
-                    'input[type="radio"], label'
-                );
+                const icones = {
+                    foto: 'bi-camera-fill',
+                    pin: 'bi-shield-lock-fill',
+                    excluir: 'bi-trash3-fill'
+                };
+
+                const opcoes = popup.querySelectorAll('.swal2-radio label');
 
                 opcoes.forEach(opcao => {
+                    const radio = opcao.querySelector('input');
+                    const icone = document.createElement('i');
+
+                    icone.className = `bi ${icones[radio.value]}`;
+                    opcao.prepend(icone);
+
+                    opcao.classList.add('perfil-radio-card');
                     opcao.style.cursor = 'pointer';
                     opcao.style.transition = 'transform 0.2s ease';
                     opcao.addEventListener('mouseenter', () => {

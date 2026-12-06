@@ -176,7 +176,6 @@ window.definirPinPerfil = function (id, usuario, pin) {
     return true;
 };
 
-
 // =========================================
 // REMOVER PIN
 // =========================================
@@ -194,6 +193,7 @@ window.definirPinPerfil = function (id, usuario, pin) {
 
 //     return true;
 // };
+
 // =========================================
 // REMOVER PIN
 // =========================================
