@@ -161,7 +161,31 @@ document.addEventListener('DOMContentLoaded', async () => {
         sessionStorage.getItem('usuarioLogado')
     );
 
-    if (!usuario) return;
+    // Bloquear interações quando não houver usuário autenticado
+    if (!usuario) {
+
+        // Manter o painel de movimentações recolhido
+        const historicoBox = document.getElementById('listaMovimentacoes');
+        const btnToggleMov = document.getElementById('btnToggleMov');
+
+        if (historicoBox) {
+            historicoBox.classList.add('fechado');
+        }
+
+        if (btnToggleMov) {
+            btnToggleMov.innerHTML = '🔼';
+        }
+
+        const areasProtegidas = document.querySelectorAll(
+            '.acessibilidade, #dashboard, .painel-movimentacoes, #estacoes, .btn-logout, .top'
+        );
+
+        areasProtegidas.forEach(area => {
+            area.inert = true;
+        });
+
+        return;
+    }
 
     const nomeUsuario = document.getElementById('nomeUsuario');
 
@@ -251,3 +275,7 @@ if (usuarioLogado?.tipo === 'operador') {
     }
 }
 
+// Fecha a sidebar ao retornar para a página pelo navegador
+window.addEventListener('pageshow', () => {
+    document.getElementById('sidebar')?.classList.remove('active');
+});

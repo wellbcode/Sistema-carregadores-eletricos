@@ -321,7 +321,7 @@ body::before {
     width: 100%;
     border: 1px solid var(--h1-dark);
     background: rgba(15, 23, 42, .75);
-     backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     color: #fff;
     border-radius: 12px;
     padding: 14px 20px;
@@ -507,6 +507,32 @@ body::before {
 .menu-btn i {
     font-size: 34px;
     color: var(--h1-dark);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Menu aberto */
+body:has(.sidebar.active) .menu-btn {
+    color: #ff6b00;
+}
+
+/* Menu aberto */
+body:has(.sidebar.active) .menu-btn,
+body:has(.sidebar.active) .menu-btn i {
+    color: #ff6b00;
+}
+
+body:has(.sidebar.active) .menu-btn i {
+    transform: rotate(90deg);
+}
+
+body:has(.sidebar.active) .menu-btn i {
+    font-size: 0;
+}
+
+body:has(.sidebar.active) .menu-btn i::before {
+    content: "\F659";
+    font-family: "bootstrap-icons";
+    font-size: 28px;
 }
 
 /* Saudação */
@@ -2825,7 +2851,6 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
     }
 }
 
-
 @media (max-width:768px) {
     .app {
         display: block;
@@ -2838,12 +2863,23 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
         left: -280px;
         width: 280px;
         height: 100vh;
+        margin-top: 0;
+        overflow-y: auto;
         z-index: 1000;
         transition: left .3s ease;
     }
 
     .sidebar.active {
         left: 0;
+    }
+
+    .sidebar .menu {
+        padding-top: 90px;
+    }
+
+    /* Oculta o atalho Sair do menu */
+    .menu a[href="#linkSair"] {
+        display: none;
     }
 
     .main {
