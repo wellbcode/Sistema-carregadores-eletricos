@@ -36,6 +36,9 @@
             text: 'Efetue login para iniciar uma sessão e utilizar o sistema.',
             confirmButtonText: 'Entendi',
             confirmButtonColor: '#ff6b00',
+            customClass: {
+                confirmButton: 'btn-autenticacao'
+            },
             background: '#1e293b',
             color: '#ffffff'
         });

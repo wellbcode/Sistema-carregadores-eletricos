@@ -676,6 +676,7 @@ body:has(.sidebar.active) .menu-btn i::before {
     align-items: center;
 }
 
+.btn-autenticacao,
 .btn-cancelar,
 .btn-sair,
 .btn-entrar,
@@ -694,6 +695,7 @@ body:has(.sidebar.active) .menu-btn i::before {
     transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
+.btn-autenticacao:hover,
 .btn-cancelar:hover,
 .btn-sair:hover,
 .btn-entrar:hover,
