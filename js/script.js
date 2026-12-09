@@ -60,6 +60,10 @@ if (btnLogin) {
             color: '#ffffff',
             confirmButtonColor: '#ff6b00',
             cancelButtonColor: '#475569',
+            customClass: {
+                confirmButton: 'btn-entrar',
+                cancelButton: 'btn-cancelar'
+            },
  
             didOpen: () => {
                 const campo = Swal.getInput();
@@ -146,7 +150,11 @@ if (btnLogout) {
             color: '#ffffff',
 
             confirmButtonColor: '#dc2626',
-            cancelButtonColor: '#475569'
+            cancelButtonColor: '#475569',
+            customClass: {
+                confirmButton: 'btn-sair',
+                cancelButton: 'btn-cancelar'
+            },
         });
 
         if (resultado.isConfirmed) {
@@ -278,4 +286,43 @@ if (usuarioLogado?.tipo === 'operador') {
 // Fecha a sidebar ao retornar para a página pelo navegador
 window.addEventListener('pageshow', () => {
     document.getElementById('sidebar')?.classList.remove('active');
+    document.querySelector('.sidebarPerfis')?.classList.remove('active');
+    document.getElementById('overlay')?.classList.remove('active');
 });
+
+// Menu hambúrguer - Página de Perfis
+const menuBtnPerfis = document.getElementById('menuBtn');
+const sidebarPerfis = document.querySelector('.sidebarPerfis');
+const overlayPerfis = document.getElementById('overlay');
+
+if (menuBtnPerfis && sidebarPerfis && overlayPerfis) {
+
+    function fecharMenuPerfis() {
+        sidebarPerfis.classList.remove('active');
+        overlayPerfis.classList.remove('active');
+        menuBtnPerfis.classList.remove('active');
+        menuBtnPerfis.setAttribute('aria-expanded', 'false');
+    }
+
+    menuBtnPerfis.addEventListener('click', () => {
+        const aberto = sidebarPerfis.classList.toggle('active');
+
+        overlayPerfis.classList.toggle('active', aberto);
+
+        menuBtnPerfis.classList.toggle('active', aberto);
+
+        menuBtnPerfis.setAttribute('aria-expanded', aberto);
+    });
+
+    overlayPerfis.addEventListener('click', fecharMenuPerfis);
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            fecharMenuPerfis();
+        }
+    });
+
+    sidebarPerfis.querySelectorAll('.menu a').forEach(link => {
+        link.addEventListener('click', fecharMenuPerfis);
+    });
+}

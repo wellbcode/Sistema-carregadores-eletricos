@@ -676,6 +676,54 @@ body:has(.sidebar.active) .menu-btn i::before {
     align-items: center;
 }
 
+.btn-cancelar,
+.btn-sair,
+.btn-entrar,
+.btn-salvar-lembrete,
+.btn-acao-lembrete,
+.btn-fechar-lembretes,
+.btn-excluir-lembrete,
+.btn-cancelar-lembrete,
+.btn-cancelar-lembretes,
+.btn-concluir-movimentacao,
+.btn-movimentacao-ja-concluida,
+.btn-movimentacao-concluida,
+.btn-movimentacao-excluida,
+.btn-lembrete,
+#btnEmojiLembrete {
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn-cancelar:hover,
+.btn-sair:hover,
+.btn-entrar:hover,
+.btn-acao-lembrete:hover,
+.btn-fechar-lembretes:hover,
+.btn-excluir-lembrete:hover,
+.btn-cancelar-lembrete:hover,
+.btn-cancelar-lembretes:hover,
+.btn-alerta-cancelar:hover,
+.btn-alerta-confirmar:hover,
+.btn-salvar-lembretes:hover,
+.btn-concluir-movimentacao:hover,
+.btn-movimentacao-ja-concluida:hover,
+.btn-movimentacao-concluida:hover,
+.btn-movimentacao-excluida:hover,
+.btn-lembrete:hover,
+#btnEmojiLembrete:hover {
+    transform: translateY(-2px) scale(0.98);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    opacity: .9;
+}
+
+/*
+.btn-alerta-confirmar:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+*/
+
 .profile-avatar {
     width: 50px;
     height: 50px;
@@ -1860,11 +1908,6 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
 .btn-alerta-confirmar {
     background: var(--primary);
     color: white;
-}
-
-.btn-alerta-confirmar:hover {
-    transform: translateY(-2px);
-    opacity: .9;
 }
 
 /* CANCELAR */

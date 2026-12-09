@@ -456,7 +456,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });//me apague se der errado
 
-
 // =============================================================  
 //              Função que restaura o status das estações em uso
 //  =============================================================
@@ -1024,6 +1023,9 @@ document.querySelectorAll(".btn-expandir")
     });
 });
 
+//=========================================================== 
+// Função que dispara o e-mail para o proprietário
+// ==========================================================
 function confirmarNotificacao(id) {
     const registro = recargas.find(r => r.id === id);
     if (!registro) {
@@ -1108,7 +1110,10 @@ function confirmarConclusao(id) {
                 text: `O atendimento da placa ${registro.placa} já foi encerrado anteriormente.`,
                 icon: "info",
                 confirmButtonText: "OK",
-                confirmButtonColor: "#2563eb"
+                confirmButtonColor: "#ff6b00",
+                customClass: {
+                    confirmButton: 'btn-movimentacao-ja-concluida',
+                },
             });
             return;
         }
@@ -1121,6 +1126,10 @@ function confirmarConclusao(id) {
         cancelButtonText: "Cancelar",
         confirmButtonColor: "#16a34a",
         cancelButtonColor: "#64748b",
+        customClass: {
+            confirmButton: 'btn-concluir-movimentacao',
+            cancelButton: 'btn-cancelar-lembretes'
+        },
         reverseButtons: true
     })
     .then((resultado) => {
@@ -1204,7 +1213,10 @@ function confirmarConclusao(id) {
         text: `O atendimento da placa ${registro.placa} foi encerrado.`,
         icon: "success",
         confirmButtonText: "OK",
-        confirmButtonColor: "#16a34a",
+        confirmButtonColor: "#ff6b00",
+        customClass: {
+            confirmButton: 'btn-movimentacao-concluida'
+        },
         timer: 2500,
         timerProgressBar: true
     });
@@ -1306,7 +1318,11 @@ function agendarLembrete(registro, dataLembrete, mensagem) {
             title: "Data inválida",
             text: "Escolha uma data e hora futuras.",
             icon: "error",
-            confirmButtonText: "OK"
+            confirmButtonText: "OK",
+            confirmButtonColor: "#ff6b00",
+            customClass: {
+                confirmButton: 'btn-fechar-lembretes'
+            }
         });
         return;
     }
@@ -1318,10 +1334,19 @@ function agendarLembrete(registro, dataLembrete, mensagem) {
             title: "Lembrete já existe",
             text: `Já existe um lembrete para ${registro.placa}.`,
             icon: "info",
-            confirmButtonText: "OK"
+            confirmButtonText: "OK",
+            confirmButtonColor: "#ff6b00",
+            customClass: {
+                confirmButton: 'btn-fechar-lembretes'
+            }
         });
         return;
     }
+
+    const usuario = JSON.parse(
+        sessionStorage.getItem("usuarioLogado") || "null"
+    );
+
     const novoLembrete = {
         id: registro.id,
         placa: registro.placa,
@@ -1330,6 +1355,7 @@ function agendarLembrete(registro, dataLembrete, mensagem) {
         torre: registro.torre,
         data: dataLembrete.toISOString(),
         mensagem: mensagem || "",
+        criadoPor: usuario?.nome || "Usuário não identificado",
         lido: false
     };
     lembretes.push(novoLembrete);
@@ -1340,7 +1366,11 @@ function agendarLembrete(registro, dataLembrete, mensagem) {
         title: "Lembrete definido!",
         text: `Você será lembrado em ${dataLembrete.toLocaleString("pt-BR")}.`,
         icon: "success",
-        confirmButtonText: "OK"
+        confirmButtonText: "OK",
+        confirmButtonColor: "#ff6b00",
+        customClass: {
+            confirmButton: 'btn-fechar-lembretes'
+        }
     });
 }
 
@@ -1402,7 +1432,11 @@ function mostrarNotificacaoLembrete(registro, mensagem) {
                 mensagem ||
                 `Veículo ${registro.placa} está relacionado à ${registro.estacao}.`,
             icon: "info",
-            confirmButtonText: "OK"
+            confirmButtonText: "OK",
+            confirmButtonColor: "#ff6b00",
+            customClass: {
+                confirmButton: 'btn-lembrete'
+            },
         });
     }
 }
@@ -1439,25 +1473,113 @@ function confirmarLembrete(id) {
                     class="swal2-textarea"
                     placeholder="Digite uma mensagem para a notificação..."
                 ></textarea>
+
+                <button
+                    type="button"
+                    id="btnEmojiLembrete"
+                    style="
+                        background: #1e293b;
+                        color: #fff;
+                        border: none;
+                        border-radius: 6px;
+                        padding: 7px 12px;
+                        cursor: pointer;
+                        margin-top: 8px;
+                    "
+                >
+                    😊 Emojis
+                </button>
+
+                <div
+                    id="emojiPickerContainer"
+                    style="
+                        display: none;
+                        margin-top: 10px;
+                        max-height: 350px;
+                        overflow-y: auto;
+                    "
+                ></div>
             </div>
         `,
         showCancelButton: true,
         confirmButtonText: "Salvar lembrete",
+        confirmButtonColor: "#ff6b00",
         cancelButtonText: "Cancelar",
+        cancelButtonColor: "#8f93a1",
+            customClass: {
+                confirmButton: 'btn-salvar-lembretes',
+                cancelButton: 'btn-cancelar-lembretes'
+            },
         reverseButtons: true,
         didOpen: () => {
             const campoData = document.getElementById("lembreteData");
+
             // Impede selecionar horários anteriores ao momento atual.
             const agora = new Date();
             agora.setMinutes(agora.getMinutes() + 1);
+
             const ano = agora.getFullYear();
             const mes = String(agora.getMonth() + 1).padStart(2, "0");
             const dia = String(agora.getDate()).padStart(2, "0");
             const hora = String(agora.getHours()).padStart(2, "0");
             const minuto = String(agora.getMinutes()).padStart(2, "0");
+
             campoData.min = `${ano}-${mes}-${dia}T${hora}:${minuto}`;
+
+            // Seletor de emojis
+            const campoMensagem = document.getElementById("lembreteMensagem");
+            const btnEmoji = document.getElementById("btnEmojiLembrete");
+            const containerEmoji = document.getElementById("emojiPickerContainer");
+
+            let pickerCriado = false;
+
+            btnEmoji.addEventListener("click", async () => {
+                const aberto = containerEmoji.style.display !== "none";
+
+                containerEmoji.style.display = aberto ? "none" : "block";
+                btnEmoji.setAttribute("aria-expanded", String(!aberto));
+
+                if (aberto || pickerCriado) return;
+
+                pickerCriado = true;
+
+                const picker = new EmojiMart.Picker({
+                    data: async () => {
+                        const resposta = await fetch(
+                            "https://cdn.jsdelivr.net/npm/@emoji-mart/data"
+                        );
+
+                        if (!resposta.ok) {
+                            throw new Error("Não foi possível carregar os emojis.");
+                        }
+
+                        return await resposta.json();
+                    },
+
+                    onEmojiSelect: (emoji) => {
+                        const inicio = campoMensagem.selectionStart;
+                        const fim = campoMensagem.selectionEnd;
+
+                        campoMensagem.setRangeText(
+                            emoji.native,
+                            inicio,
+                            fim,
+                            "end"
+                        );
+
+                        campoMensagem.focus();
+                    },
+
+                    locale: "pt",
+                    previewPosition: "none",
+                    skinTonePosition: "none"
+                });
+
+                picker.style.width = "100%";
+                containerEmoji.appendChild(picker);
+            });
         },
-        preConfirm: () => {
+                preConfirm: () => {
             const data =
                 document.getElementById("lembreteData").value;
             const mensagem =
@@ -1486,6 +1608,10 @@ function mostrarLembretes() {
         title: "🔔 Meus lembretes",
         html: montarListaLembretes(),
         confirmButtonText: "Fechar",
+        confirmButtonColor: "#ff6b00",
+        customClass: {
+            confirmButton: 'btn-fechar-lembretes'
+        },
         width: 600,
         didOpen: () => {
             const popup = Swal.getPopup();
@@ -1547,6 +1673,10 @@ function mostrarLembretes() {
                         cancelButtonText: "Cancelar",
                         confirmButtonColor: "#dc2626",
                         cancelButtonColor: "#64748b",
+                        customClass: {
+                            confirmButton: 'btn-excluir-lembrete',
+                            cancelButton: 'btn-cancelar-lembrete'
+                        },
                         reverseButtons: true
                     });
                     if (resultado.isConfirmed) {
@@ -1627,6 +1757,7 @@ function montarListaLembretes() {
                         </span>
                     </div>
                     <p>👤 ${escaparHTML(lembrete.proprietario)}</p>
+                    <p>🧑‍💻 Criado por: ${escaparHTML(lembrete.criadoPor)}</p>
                     <p>⚡ ${escaparHTML(lembrete.estacao)}</p>
                     <p>📍 ${escaparHTML(lembrete.torre)}</p>
                     <p>
@@ -1652,7 +1783,7 @@ function montarListaLembretes() {
                                 border: 0;
                                 border-radius: 6px;
                                 padding: 8px 10px;
-                                background: #1e293b;
+                                background: #1a995e;
                                 color: white;
                                 cursor: pointer;
                             "
@@ -1817,8 +1948,8 @@ if (document.readyState === "loading") {
 //         renderizarMovimentacoes();
 //     });
 // }
-//============= Botão lixeira vermelha ================
 
+//============= Botão lixeira vermelha ================
 function confirmarExclusao(id) {
     const registro = recargas.find(r => r.id === id);
     if (!registro) {
@@ -1854,6 +1985,10 @@ function confirmarExclusao(id) {
         cancelButtonText: "Cancelar",
         confirmButtonColor: "#dc2626",
         cancelButtonColor: "#64748b",
+        customClass: {
+            confirmButton: 'btn-excluir-lembrete',
+            cancelButton: 'btn-cancelar-lembretes'
+        },
         reverseButtons: true
     }).then((resultado) => {
         if (!resultado.isConfirmed) return;
@@ -1868,7 +2003,10 @@ function confirmarExclusao(id) {
             text: `A movimentação ${registro.placa} foi removida.`,
             icon: "success",
             confirmButtonText: "OK",
-            confirmButtonColor: "#dc2626",
+            confirmButtonColor: "#ff6b00",
+            customClass: {
+                confirmButton: 'btn-movimentacao-excluida'
+            },
             timer: 2500,
             timerProgressBar: true
         });

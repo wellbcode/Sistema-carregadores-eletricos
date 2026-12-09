@@ -2678,3 +2678,10 @@ html {
     transform: translateY(-4px);
     background: #ff7f22;
 }
+
+/* Configurações e relatórios em telas grandes */
+@media (min-width: 769px) {
+    body.pagina-interna .sidebar {
+        display: none;
+    }
+}

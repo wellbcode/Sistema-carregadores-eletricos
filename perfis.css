@@ -88,6 +88,60 @@ body {
     padding: 10px 22px;
 }
 
+.menu-btn {
+    display: none;
+}
+
+.header-perfis {
+    display: none;
+}
+
+/* Ícone do menu */
+.header-perfis .menu-btn i {
+    font-size: 34px;
+    color: var(--h1-dark);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Menu aberto: transforma em X */
+.header-perfis .menu-btn.active i {
+    font-size: 0;
+    transform: rotate(90deg);
+    color: #ff6b00;
+}
+
+.header-perfis .menu-btn.active i::before {
+    content: "\F659";
+    font-family: "bootstrap-icons";
+    font-size: 28px;
+}
+
+/* Cor laranja no botão e no ícone */
+.header-perfis .menu-btn.active,
+.header-perfis .menu-btn.active i {
+    color: #ff6b00;
+    
+}
+
+/* Menu aberto: transforma em X */
+.header-perfis .menu-btn.active i {
+    font-size: 0;
+    transform: rotate(90deg);
+    color: #ff6b00;
+}
+
+.header-perfis .menu-btn.active i::before {
+    content: "\F659";
+    font-family: "bootstrap-icons";
+    font-size: 28px;
+}
+
+/* Cor laranja no botão e no ícone */
+.header-perfis .menu-btn.active,
+.header-perfis .menu-btn.active i {
+    color: #ff6b00;
+}
+
 .profiles-actions {
     display: flex;
     justify-content: end;
@@ -658,3 +712,79 @@ body {
     transform: translateY(-4px);
     background: #ff7f22;
 } */
+
+@media (min-width: 769px) {
+    .sidebarPerfis {
+        width: auto;
+        padding: 10px 22px;
+    }
+
+    .sidebarPerfis .menu {
+        display: none;
+    }
+}
+
+/* Menu hambúrguer - telas menores */
+@media (max-width: 768px) {
+    .sidebarPerfis {
+        position: fixed;
+        top: 0;
+        padding-top: 90px;
+        left: -280px;
+        width: 280px;
+        height: 100vh;
+        z-index: 1000;
+        background: var(--fundo-sidebar);
+        transition: left 0.3s ease;
+    }
+
+    .sidebarPerfis.active {
+        left: 0;
+    }
+
+    /* Cabeçalho acima da sidebar */
+    .header-perfis {
+        position: relative;
+        z-index: 1001;
+    }
+
+    /* X laranja enquanto o menu estiver aberto */
+    body:has(.sidebarPerfis.active) .header-perfis .menu-btn {
+        color: #ff6b00;
+    }
+
+    body:has(.sidebarPerfis.active) .menu-btn i {
+        transform: rotate(90deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-btn {
+        display: flex;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-perfis {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 15px;
+        width: 100%;
+        padding: 10px 22px;
+    }
+
+    .header-perfis .menu-btn {
+        display: flex;
+    }
+
+     .sidebarPerfis .logo .logo-icon {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    body:has(.sidebarPerfis.active) .sidebarPerfis .logo {
+        display: none;
+    }
+}

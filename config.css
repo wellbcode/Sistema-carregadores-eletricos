@@ -479,3 +479,10 @@ body {
     margin: 0;
     color: rgba(255,255,255,.75);
 }
+
+/* Configurações e relatórios em telas grandes */
+@media (min-width: 769px) {
+    body.pagina-interna .sidebar {
+        display: none;
+    }
+}

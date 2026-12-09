@@ -7,7 +7,11 @@ const URLS_TO_CACHE = [
     "../../assets/js/recargas.js",
     "../../assets/js/conexao.js",
     "../audios/success-1-6297.mp3",
-    "../audios/wah-wah-sad-trombone-6347.mp3"
+    "../audios/wah-wah-sad-trombone-6347.mp3",
+
+    // Emoji Mart
+    "https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js",
+    "https://cdn.jsdelivr.net/npm/@emoji-mart/data"
 ];
 
 // ================= INSTALAÇÃO =================
