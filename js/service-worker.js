@@ -6,12 +6,12 @@ const URLS_TO_CACHE = [
     "../js/carregadores.js",
     "../js/recargas.js",
     "../js/conexao.js",
-    "../audios/success-1-6297.mp3",
-    "../audios/wah-wah-sad-trombone-6347.mp3",
+    //"../audios/success-1-6297.mp3",
+    //"../audios/wah-wah-sad-trombone-6347.mp3",
 
     // Emoji Mart
-    "https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js",
-    "https://cdn.jsdelivr.net/npm/@emoji-mart/data"
+   // "https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js",
+    //"https://cdn.jsdelivr.net/npm/@emoji-mart/data"
 ];
 
 // ================= INSTALAÇÃO =================
