@@ -23,7 +23,7 @@
         .toLowerCase();
 
     const paginasProtegidas = [
-        'index.html',
+        //'index.html',
         'perfis.html',
         'relatorio.html',
         'config.html',
