@@ -1,11 +1,11 @@
 const CACHE_NAME = "smart-charger-v6";
 
 const URLS_TO_CACHE = [
-    "../../index.html",
-    "../../style.css",
-    "../../assets/js/carregadores.js",
-    "../../assets/js/recargas.js",
-    "../../assets/js/conexao.js",
+    "../index.html",
+    "../style.css",
+    "../js/carregadores.js",
+    "../js/recargas.js",
+    "../js/conexao.js",
     "../audios/success-1-6297.mp3",
     "../audios/wah-wah-sad-trombone-6347.mp3",
 
