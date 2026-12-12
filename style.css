@@ -3003,6 +3003,11 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
     .main{
         margin-top:70px;
     }
+
+     .top {
+        position: static;
+        margin: 20px auto 0;
+    }
 }
 
 /* Celulares */
