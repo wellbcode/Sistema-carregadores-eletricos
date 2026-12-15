@@ -1018,10 +1018,14 @@ body:has(.sidebar.active) .menu-btn i::before {
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 #btnConsultar:hover {
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(0.98);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    opacity: .9;
+
 }
 
 #btnConsultar:active {
@@ -1166,11 +1170,15 @@ body:has(.sidebar.active) .menu-btn i::before {
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
+
 .btn-registrar:hover {
-    transform: translateY(-2px);
-    background: #e65800;
+    transform: translateY(-2px) scale(0.98);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    opacity: .9;
 }
+
 /* ================= SweetAlert - Smart Charger 1 ================= */
 /* .swal-smart-charger {
     border-radius: 18px !important;
@@ -1843,11 +1851,20 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
     color: #fff !important;
 }
 
+.btn-mov-concluir,
+.btn-mov-agendar,
+.btn-mov-notificar,
+.btn-mov-excluir {
+     transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
 .btn-mov-concluir:hover,
 .btn-mov-agendar:hover,
 .btn-mov-notificar:hover,
 .btn-mov-excluir:hover {
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(0.98);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    opacity: .9;
 }
 
 /* 📨 Outlook */
@@ -2254,7 +2271,7 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
 /* Hover*/
 .filtro-btn:hover,
 .torre-btn:hover {
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(0.98);
     cursor: pointer;
 }
 
@@ -2664,10 +2681,19 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
 
 }
 
+.station-card button,
+.botao-editar,
+#botaoFecharDetalhes {
+     transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
 .station-card button:hover,
 .botao-editar:hover,
 #botaoFecharDetalhes:hover {
-    transform: translateY(-4px);
+    transform: translateY(-2px) scale(0.98);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    opacity: .9;
+
 }
 
 /*.botao-editar:hover {

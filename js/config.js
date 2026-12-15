@@ -499,7 +499,12 @@ async function exportarBackup() {
         Swal.fire({
             icon: "success",
             title: "Backup exportado!",
-            text: "Os dados e as fotos dos perfis foram incluídos no arquivo."
+            text: "Os dados e as fotos dos perfis foram incluídos no arquivo.",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#EC7000",
+            customClass: {
+                confirmButton: 'btn-exportar-backup'
+            }
         });
 
     } catch (erro) {
@@ -764,8 +769,12 @@ async function importarBackup(arquivo) {
             confirmButtonText: "Sim, importar backup",
             cancelButtonText: "Cancelar",
             confirmButtonColor: "#EC7000",
-            cancelButtonColor: "#64748b"
+            cancelButtonColor: "#64748b",
 
+            customClass: {
+                 confirmButton: 'btn-importar-backup',
+                cancelButton: 'btn-cancelar-backup'
+            }
         });
 
         if (!confirmacao.isConfirmed) return;
@@ -819,14 +828,16 @@ async function importarBackup(arquivo) {
         }
 
         await Swal.fire({
-
             icon: "success",
             title: "Backup importado!",
             text: "Os dados e as fotos foram restaurados com sucesso.",
             confirmButtonText: "Recarregar sistema",
             confirmButtonColor: "#EC7000",
-            allowOutsideClick: false
+            allowOutsideClick: false,
 
+            customClass: {
+                confirmButton: 'btn-importar-backup'
+            }
         });
 
         // Atualizar a aplicação com os dados restaurados
@@ -842,8 +853,11 @@ async function importarBackup(arquivo) {
             title: "Falha na importação",
             text: erro.message || "Não foi possível importar o backup.",
             confirmButtonText: "Entendi",
-            confirmButtonColor: "#EC7000"
+            confirmButtonColor: "#EC7000",
 
+            customClass: {
+                confirmButton: 'btn-entendi-backup'
+            }
         });
     }
 }

@@ -1307,10 +1307,36 @@ function liberarEstacaoVisualmente(card) {
     console.log("ESTAÇÃO VOLTOU PARA LIVRE");
 }
 
+
+async function obterFotoCriador(usuario) {
+    const fotoPadrao = usuario?.fotoPadrao || "img/charge4.png";
+
+    try {
+        if (!usuario?.id) return fotoPadrao;
+
+        const arquivo = await buscarFotoOperador(usuario.id);
+
+        if (!arquivo) return fotoPadrao;
+
+        return await new Promise((resolve, reject) => {
+            const leitor = new FileReader();
+
+            leitor.onload = () => resolve(leitor.result);
+            leitor.onerror = () => reject(leitor.error);
+
+            leitor.readAsDataURL(arquivo);
+        });
+
+    } catch (erro) {
+        console.error("Erro ao recuperar foto do criador:", erro);
+        return fotoPadrao;
+    }
+}
+
 // =====================================================
 // AGENDAR NOTIFICAÇÃO
 // =====================================================
-function agendarLembrete(registro, dataLembrete, mensagem) {
+function agendarLembrete(registro, dataLembrete, mensagem, fotoCriador) {
     const agora = new Date();
     const tempoRestante = dataLembrete.getTime() - agora.getTime();
     if (isNaN(dataLembrete.getTime()) || tempoRestante <= 0) {
@@ -1356,6 +1382,7 @@ function agendarLembrete(registro, dataLembrete, mensagem) {
         data: dataLembrete.toISOString(),
         mensagem: mensagem || "",
         criadoPor: usuario?.nome || "Usuário não identificado",
+        fotoCriador: fotoCriador,
         lido: false
     };
     lembretes.push(novoLembrete);
@@ -1444,7 +1471,7 @@ function mostrarNotificacaoLembrete(registro, mensagem) {
 // =====================================================
 // CRIAR LEMBRETE
 // =====================================================
-function confirmarLembrete(id) {
+async function confirmarLembrete(id) {
     const registro = recargas.find(
         r => String(r.id) === String(id)
     );
@@ -1452,6 +1479,13 @@ function confirmarLembrete(id) {
         console.log("Recarga não encontrada:", id);
         return;
     }
+
+    const usuario = JSON.parse(
+        sessionStorage.getItem("usuarioLogado") || "null"
+    );
+
+    const fotoCriador = await obterFotoCriador(usuario);
+
     Swal.fire({
         title: "🔔 Criar lembrete",
         html: `
@@ -1462,6 +1496,34 @@ function confirmarLembrete(id) {
                 <p>👤 ${escaparHTML(registro.proprietario)}</p>
                 <p>⚡ ${escaparHTML(registro.estacao)}</p>
                 <p>📍 ${escaparHTML(registro.torre)}</p>
+                 
+                <!-- Foto de quem criou o lembrete -->
+                <div style="
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    margin: 12px 0;
+                    padding: 10px;
+                    background: #f1f5f9;
+                    border-radius: 8px;
+                ">
+                    <img
+                        src="${escaparHTML(fotoCriador)}"
+                        alt="Foto do criador"
+                        style="
+                            width: 42px;
+                            height: 42px;
+                            border-radius: 50%;
+                            object-fit: cover;
+                        "
+                    >
+                    <div style="text-align: left;">
+                        <strong>Criado por:</strong>
+                        <div>${escaparHTML(usuario?.nome || "Usuário não identificado")}</div>
+                    </div>
+                </div>
+
+                <!-- Continua aqui o campo de data -->
                 <input
                     type="datetime-local"
                     id="lembreteData"
@@ -1598,7 +1660,8 @@ function confirmarLembrete(id) {
         agendarLembrete(
             registro,
             dataLembrete,
-            resultado.value.mensagem
+            resultado.value.mensagem,
+            fotoCriador
         );
     });
 }
@@ -1716,6 +1779,7 @@ function mostrarLembretes() {
     });
 }
 
+
 function montarListaLembretes() {
     if (lembretes.length === 0) {
         return `
@@ -1724,6 +1788,7 @@ function montarListaLembretes() {
             </p>
         `;
     }
+
     return `
         <div style="
             max-height: 400px;
@@ -1739,16 +1804,25 @@ function montarListaLembretes() {
                     border: 1px solid ${lembrete.lido ? "#e2e8f0" : "#fed7aa"};
                     border-radius: 10px;
                 ">
+
+                    <!-- FOTO E STATUS -->
                     <div style="
                         display: flex;
                         justify-content: space-between;
-                        gap: 8px;
-                        align-items: center;
-                        flex-wrap: wrap;
+                        align-items: flex-start;
+                        margin-bottom: 8px;
                     ">
-                        <strong>
-                            🚗 ${escaparHTML(lembrete.placa)}
-                        </strong>
+                        <img
+                            src="${escaparHTML(lembrete.fotoCriador || 'img/charge4.png')}"
+                            alt="Foto do criador"
+                            style="
+                                width: 48px;
+                                height: 48px;
+                                border-radius: 50%;
+                                object-fit: cover;
+                            "
+                        >
+
                         <span style="
                             font-size: 12px;
                             color: ${lembrete.lido ? "#64748b" : "#c2410c"};
@@ -1756,18 +1830,33 @@ function montarListaLembretes() {
                             ${lembrete.lido ? "Lido" : "Não lido"}
                         </span>
                     </div>
+
+                    <!-- INFORMAÇÕES DO VEÍCULO -->
+                    <strong>
+                        🚗 ${escaparHTML(lembrete.placa)}
+                    </strong>
+
                     <p>👤 ${escaparHTML(lembrete.proprietario)}</p>
-                    <p>🧑‍💻 Criado por: ${escaparHTML(lembrete.criadoPor)}</p>
+
+                    <p>
+                        🧑‍💻 Criado por: ${escaparHTML(lembrete.criadoPor)}
+                    </p>
+
                     <p>⚡ ${escaparHTML(lembrete.estacao)}</p>
+
                     <p>📍 ${escaparHTML(lembrete.torre)}</p>
+
                     <p>
                         📝 ${escaparHTML(lembrete.mensagem || "Sem mensagem")}
                     </p>
+
                     <small>
                         🕐 ${escaparHTML(
                             new Date(lembrete.data).toLocaleString("pt-BR")
                         )}
                     </small>
+
+                    <!-- BOTÕES -->
                     <div style="
                         display: flex;
                         gap: 8px;
@@ -1790,6 +1879,7 @@ function montarListaLembretes() {
                         >
                             ${lembrete.lido ? "Marcar não lido" : "Marcar como lido"}
                         </button>
+
                         <button
                             type="button"
                             class="btn-acao-lembrete"
@@ -1807,32 +1897,18 @@ function montarListaLembretes() {
                             <i class="bi bi-trash"></i> Excluir
                         </button>
                     </div>
+
                 </div>
             `).join("")}
         </div>
     `;
 }
 
+
 window.confirmarLembrete = confirmarLembrete;
 // =====================================================
 // ATUALIZAR CONTADORES: SOMENTE NÃO LIDOS
 // =====================================================
-// function atualizarLembretes() {
-//     const quantidade = lembretes.filter(
-//         lembrete => !lembrete.lido
-//     ).length;
-//     const badgeTopbar =
-//         document.getElementById("badgeNotificacoes");
-//     const badgeSidebar =
-//         document.getElementById("badgeAlertas");
-//     [badgeTopbar, badgeSidebar].forEach(badge => {
-//         if (!badge) return;
-//         badge.textContent = quantidade;
-//         badge.style.display = quantidade > 0 ? "flex" : "none";
-//     });
-// }
-
-
 function atualizarLembretes() {
 
     const usuario = JSON.parse(
@@ -1860,7 +1936,6 @@ function atualizarLembretes() {
 
     });
 }
-
 
 window.addEventListener("DOMContentLoaded", () => {
     const linkAlertas =
