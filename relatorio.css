@@ -95,41 +95,6 @@ html {
     scroll-margin-top: 20px;
 }
 
-.topbar-rel {
-   position: fixed;
-    top: 0;
-    z-index: 9999;
-    height: 90px;
-    width: 100%;
-    background: linear-gradient(135deg, rgba(0, 35, 55, .90), rgba(0, 70, 110, .82), rgba(0, 25, 40, .90));
-    backdrop-filter: blur(1px);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 34px;
-    border-bottom: 1px solid #ececec;
-}
-
-.topbar-left {
-    display: flex;
-    align-items: center;
-}
-
-.topbar-rel .logo {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 10px;
-}
-
-.topbar-rel .logo h2 {
-    text-shadow: 0 0 10px rgba(255, 255, 255, .35);
-    color: var(--background);
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
 /* =========================================================
    CONTAINER PRINCIPAL
    ========================================================= */
@@ -155,11 +120,12 @@ html {
     text-shadow:
     0 0 10px rgba(255, 255, 255, 0.35);
 }
-.historico-titulo h1 {
+.historico-titulo h1,
+.historico-titulo h2 {
     margin: 0;
     color: #fff;
     text-align: center;
-    font-size: clamp(1.25rem, 2vw, 1.8rem);
+    font-size: 2rem;
     line-height: 1.2;
     font-weight: 750;
     letter-spacing: -0.4px;
@@ -843,178 +809,25 @@ html {
     opacity: 1;
 }
 
-/* =========================================
-   RESPONSIVIDADE
-========================================= */
-@media (max-width: 768px) {
-
-    .comparativo-card {
-        padding: 28px 20px;
-    }
-
-    .comparativo-header {
-        margin-bottom: 32px;
-    }
-
-    .comparativo-header h3 {
-        font-size: 24px;
-    }
-
-    .comparativo-header h3 i {
-        font-size: 27px;
-    }
-
-    .comparativo-header span {
-        font-size: 15px;
-    }
-
-    .comparativo-body {
-        gap: 16px;
-    }
-
-    .comparativo-mes {
-        padding: 20px 12px;
-    }
-
-    .comparativo-mes strong {
-        font-size: 38px;
-    }
-
-    .comparativo-evolucao {
-        width: 48px;
-        height: 48px;
-        font-size: 20px;
-    }
-
-    .comparativo-resultado {
-        gap: 16px;
-    }
-
-    .comparativo-diferenca strong {
-        font-size: 29px;
-    }
-
-    .comparativo-percentual {
-        font-size: 16px;
-        padding: 8px 18px;
-    }
-
-    .comparativo-resultado > small {
-        font-size: 13px;
-    }
-
-    .comparativo-barra {
-        gap: 8px;
-    }
-
-    .barra-info span {
-        font-size: 13px;
-    }
-
-    .barra-info strong {
-        font-size: 15px;
-    }
-}
-
-@media (max-width: 576px) {
-
-    .comparativo-card {
-        padding: 22px 14px;
-    }
-
-    .comparativo-header {
-        align-items: flex-start;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .comparativo-header h3 {
-        font-size: 19px;
-    }
-
-    .comparativo-header h3 i {
-        font-size: 22px;
-    }
-
-    .comparativo-header span {
-        font-size: 13px;
-    }
-
-    .comparativo-header .comparativo-periodo {
-        font-size: 11px;
-        padding: 7px 10px;
-    }
-
-    .comparativo-body {
-        gap: 9px;
-    }
-
-    .comparativo-mes {
-        padding: 17px 7px;
-    }
-
-    .comparativo-mes .mes-nome {
-        font-size: 11px;
-    }
-
-    .comparativo-mes strong {
-        font-size: 27px;
-    }
-
-    .comparativo-mes small {
-        font-size: 11px;
-    }
-
-    .comparativo-evolucao {
-        width: 34px;
-        height: 34px;
-        font-size: 16px;
-        box-shadow: 0 0 0 5px rgba(255, 107, 0, .07);
-    }
-
-    .comparativo-resultado {
-        gap: 10px;
-        padding: 20px 0;
-    }
-
-    .comparativo-diferenca strong {
-        font-size: 24px;
-    }
-
-    .comparativo-diferenca span {
-        font-size: 11px;
-    }
-
-    .comparativo-percentual {
-        font-size: 13px;
-        padding: 6px 12px;
-    }
-
-    .comparativo-resultado > small {
-        font-size: 11px;
-    }
-
-    .comparativo-barras {
-        gap: 20px;
-    }
-
-    .barra-info span {
-        font-size: 11px;
-    }
-
-    .barra-info strong {
-        font-size: 13px;
-    }
-
-    .barra-fundo {
-        height: 12px;
-    }
+/* =========================================================
+   RANKINGS
+========================================================= */
+.ranking-lista {
+    display: grid;
+    grid-template-columns:
+        repeat(1, minmax(0, 1fr));
+    gap: 30px;
+    margin-bottom: 20px;
 }
 
 /* =========================================================
-   CARD PADRÃO
+   HISTÓRICO DE MOVIMENTAÇÕES
 ========================================================= */
 .card {
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
     min-width: 0;
     overflow: hidden;
     background: var(--background-card);
@@ -1042,27 +855,6 @@ html {
     padding: 18px;
 }
 
-/* =========================================================
-   RANKINGS
-========================================================= */
-.ranking-lista {
-    display: grid;
-    grid-template-columns:
-        repeat(1, minmax(0, 1fr));
-    gap: 30px;
-    margin-bottom: 20px;
-}
-
-/* =========================================================
-   HISTÓRICO DE MOVIMENTAÇÕES
-========================================================= */
-.card {
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-bottom: 28px;
-}
-
 .historico-card {
     width: 100%;
     margin-bottom: 28px;
@@ -1083,14 +875,14 @@ html {
         0 4px 12px rgba(0, 0, 0, .15);
 }
 
-.historico-header h1 {
+.historico-header h2 {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
     margin: 0;
     color: #fff;
     text-align: center;
-    font-size: clamp(1.25rem, 2vw, 1.8rem);
+     font-size: 2rem;
     line-height: 1.2;
     font-weight: 750;
     letter-spacing: -0.4px;
@@ -1176,8 +968,6 @@ html {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
 }
-
-
 
 #tabelaHistorico table {
     width: 100%;
@@ -2106,7 +1896,7 @@ html {
 
 #tabelaHistorico {
     width: 100%;
-    height: 500px;
+    height: auto;
     overflow: auto;;
     scrollbar-width: thin;
     border-radius: 10px;
@@ -2685,3 +2475,278 @@ html {
         display: none;
     }
 }
+
+
+/* Celulares */
+@media (max-width: 650px) {
+  .footer {
+        margin-top: 35px;
+        padding: 15px 10px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+@media (max-width: 768px) {
+
+    .comparativo-card {
+        padding: 28px 20px;
+    }
+
+    .comparativo-header {
+        margin-bottom: 32px;
+    }
+
+    .comparativo-header h3 {
+        font-size: 24px;
+    }
+
+    .comparativo-header h3 i {
+        font-size: 27px;
+    }
+
+    .comparativo-header span {
+        font-size: 15px;
+    }
+
+    .comparativo-body {
+        gap: 16px;
+    }
+
+    .comparativo-mes {
+        padding: 20px 12px;
+    }
+
+    .comparativo-mes strong {
+        font-size: 38px;
+    }
+
+    .comparativo-evolucao {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .comparativo-resultado {
+        gap: 16px;
+    }
+
+    .comparativo-diferenca strong {
+        font-size: 29px;
+    }
+
+    .comparativo-percentual {
+        font-size: 16px;
+        padding: 8px 18px;
+    }
+
+    .comparativo-resultado > small {
+        font-size: 13px;
+    }
+
+    .comparativo-barra {
+        gap: 8px;
+    }
+
+    .barra-info span {
+        font-size: 13px;
+    }
+
+    .barra-info strong {
+        font-size: 15px;
+    }
+} 
+
+@media (max-width: 576px) {
+
+    .comparativo-card {
+        padding: 22px 14px;
+    }
+
+    .comparativo-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .comparativo-header h3 {
+        font-size: 19px;
+    }
+
+    .comparativo-header h3 i {
+        font-size: 22px;
+    }
+
+    .comparativo-header span {
+        font-size: 13px;
+    }
+
+    .comparativo-header .comparativo-periodo {
+        font-size: 11px;
+        padding: 7px 10px;
+    }
+
+    .comparativo-body {
+        gap: 9px;
+    }
+
+    .comparativo-mes {
+        padding: 17px 7px;
+    }
+
+    .comparativo-mes .mes-nome {
+        font-size: 11px;
+    }
+
+    .comparativo-mes strong {
+        font-size: 27px;
+    }
+
+    .comparativo-mes small {
+        font-size: 11px;
+    }
+
+    .comparativo-evolucao {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+        box-shadow: 0 0 0 5px rgba(255, 107, 0, .07);
+    }
+
+    .comparativo-resultado {
+        gap: 10px;
+        padding: 20px 0;
+    }
+
+    .comparativo-diferenca strong {
+        font-size: 24px;
+    }
+
+    .comparativo-diferenca span {
+        font-size: 11px;
+    }
+
+    .comparativo-percentual {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+
+    .comparativo-resultado > small {
+        font-size: 11px;
+    }
+
+    .comparativo-barras {
+        gap: 20px;
+    }
+
+    .barra-info span {
+        font-size: 11px;
+    }
+
+    .barra-info strong {
+        font-size: 13px;
+    }
+
+    .barra-fundo {
+        height: 12px;
+    }
+}
+
+/* KPIs — telas intermediárias */
+@media (max-width: 768px) {
+    .relatorio-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .relatorio-kpis .kpi-relatorio:nth-child(5),
+    .relatorio-kpis .kpi-relatorio:nth-child(6) {
+        grid-column: auto;
+    }
+
+    .relatorio-kpis .kpi-relatorio:nth-child(5) .kpi-header,
+    .relatorio-kpis .kpi-relatorio:nth-child(6) .kpi-header {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .kpi-relatorio .card-body {
+        padding-left: 15px;
+        padding-right: 30px;
+    }
+
+        .dashboard-signature {
+        gap: 10px;
+    }
+
+    .dashboard-signature p {
+        font-size: 1rem;
+        letter-spacing: 2px;
+        white-space: nowrap;
+    }
+
+    .dashboard-signature span {
+        width: 35px;
+        flex-shrink: 1;
+    }
+
+    .relatorio-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .historico-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 14px;
+    }
+
+    .historico-header h2 {
+        position: static;
+        transform: none;
+        width: 100%;
+        white-space: normal;
+        font-size: 1.5rem;
+    }
+
+    #tabelaHistorico {
+        height: auto;
+        max-height: 500px;
+    }
+
+    .footer {
+       margin-top: 35px;
+        padding: 15px 10px 75px;
+    }
+
+    .copyright {
+        font-size: .8rem;
+        white-space: nowrap;
+    }
+
+    .top {
+        left: 50%;
+        right: auto;
+        bottom: 15px;
+        width: 48px;
+        height: 48px;
+        transform: translateX(-50%);
+    }
+
+    .top:hover {
+        transform: translate(-50%, -4px);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+

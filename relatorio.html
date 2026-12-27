@@ -14,7 +14,6 @@
         rel="stylesheet"
     >
     <!-- CSS do projeto -->
-    <link rel="stylesheet" href="perfis.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="relatorio.css">
     <!-- Favicon -->
@@ -90,7 +89,7 @@
 
         <main class="main">
             <!-- ================== Cabeçalho ===================== -->
-            <header class="topbar-rel">
+            <header class="topbar">
                 <!--=== Logo ===-->
                 <div class="logo">
                     <div class="logo-icon">
@@ -106,25 +105,39 @@
 
                     <div class="welcome">
                         <h1 id="nomeUsuario">Olá,<span>!</span>👋</h1>
-                        <p>“Tenha uma visão completa da operação em um só lugar.”</p>
+                        <p>“Tenha uma visão completa da operação.”</p>
                     </div>
                 </div>
 
                 <!-- ========== Assecibilidade ================ -->
                 <div class="acessibilidade" role="group"
                     aria-label="Ajuste do tamanho do texto">
-                    <i class="bi bi-universal-access"
-                    aria-hidden="true"></i>
+                    <i class="bi bi-universal-access" aria-hidden="true"></i>
                     <i class="bi bi-type" aria-hidden="true"></i>
                     <span>Tamanho do texto:</span>
+
                     <button type="button" id="diminuirFonte"
-                            aria-label="Diminuir tamanho do texto">A−</button>
+                        aria-label="Diminuir tamanho do texto">
+                        A−
+                    </button>
+
                     <button type="button" id="aumentarFonte"
-                            aria-label="Aumentar tamanho do texto">A+</button>
-                    <button type="button" id="restaurarFonte">Restaurar</button>
+                        aria-label="Aumentar tamanho do texto">
+                        A+
+                    </button>
+                    
+                    <button type="button" id="restaurarFonte">
+                        Restaurar
+                    </button>
                 </div>
 
                 <div class="topbar-right">
+                     <button class="btn-acessibilidade"  
+                        aria-label="Abrir opções de acessibilidade"
+                        aria-expanded="false">
+                        <i class="bi bi-universal-access"></i>
+                    </button>
+
                     <button class="notification" id="btnNotificacoes">
                         <i class="bi bi-bell"></i>
                         <span class="notification-badge" id="badgeNotificacoes">0</span>
@@ -137,8 +150,8 @@
                         </div>
                     </div>
                 </div>
-
             </header>
+            
             <!-- ========== Conteúdo dos relatórios ================ -->
             <div class="historico-container">
                 <!-- ==================== Título Relatórios e Indicadores ==================== -->
@@ -404,7 +417,7 @@
 
                 <!-- ==================== Título comparativo-mensal ==================== -->
                 <header class="historico-titulo" id="Comparativo mensal">
-                    <h1>Comparativo mensal <i class="bi bi-calendar3"></i></h1>
+                    <h2>Comparativo mensal <i class="bi bi-calendar3"></i></h2>
                 </header>
 
                 <section class="comparativo-mensal">
@@ -501,9 +514,9 @@
                         <!-- <h1>
                             Histórico de Movimentações  📋></i>
                         </h1>-->
-                        <h1>
+                        <h2>
                             Histórico de Movimentações <i class="bi bi-clipboard-data"></i>
-                        </h1>
+                        </h2>
                         <div class="historico-acoes">
                             <!--===Botão para exportar o PDF===-->
                             <button type="button" class="btn btn-secondary ms-2" onclick="exportarPDF()">
@@ -533,7 +546,7 @@
                 <!-- ========= Filtros e Referências ================ -->
                 <header class="historico-titulo" id="Filtros e Referencias">
                     <!-- <h1> Filtros e Referências 🔎</h1> -->
-                    <h1>Filtros e Referências <i class="bi bi-search"></i></h1>
+                    <h2>Filtros e Referências <i class="bi bi-search"></i></h2>
                 </header>
 
                 <!-- ========= Seção dos filtros de data e meses ================ -->
@@ -616,7 +629,7 @@
 
                 <!-- ==================== Título Graficos ==================== -->
                 <header class="historico-titulo" id="Graficos">
-                    <h1>Gráficos <i class="bi bi-bar-chart"></i></h1>
+                    <h2>Gráficos <i class="bi bi-bar-chart"></i></h2>
                 </header>
 
                 <!-- ============ Seção dos gráficos e indicadores ============== -->

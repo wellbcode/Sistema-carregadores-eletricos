@@ -190,6 +190,12 @@ body {
     color: #fff;
     font-size: 3rem;
     font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.profiles-header h1 .title {
+    display: inline-block;
+    margin-left: 10px;
 }
 
 .profiles-header h1 span {
@@ -692,27 +698,6 @@ body {
     color: #64748b;
 }
 
-/* .top {
-    position: absolute;
-    right: 30px;
-    bottom: 30px;
-    width: 48px;
-    height: 48px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    background: var(--primary);
-    color: #fff;
-    text-decoration: none;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
-    transition: .3s;
-}
-.top:hover {
-    transform: translateY(-4px);
-    background: #ff7f22;
-} */
-
 @media (min-width: 769px) {
     .sidebarPerfis {
         width: auto;
@@ -787,4 +772,9 @@ body {
     body:has(.sidebarPerfis.active) .sidebarPerfis .logo {
         display: none;
     }
+}
+
+
+@media (max-width: 650px) {
+   
 }

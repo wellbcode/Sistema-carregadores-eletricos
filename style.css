@@ -806,7 +806,7 @@ body:has(.sidebar.active) .menu-btn i::before {
     flex: 1;
 }
 
-.busca-card h3 {
+.busca-card h2 {
     background: linear-gradient(135deg,
             #003B5C 20%,
             #FF9F1C 100%);
@@ -1178,30 +1178,6 @@ body:has(.sidebar.active) .menu-btn i::before {
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
     opacity: .9;
 }
-
-/* ================= SweetAlert - Smart Charger 1 ================= */
-/* .swal-smart-charger {
-    border-radius: 18px !important;
-    padding: 28px !important;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18) !important;
-}
-.swal-titulo {
-    font-size: 24px !important;
-    font-weight: 700 !important;
-    margin-top: 5px !important;
-}
-.swal-botao {
-    border-radius: 10px !important;
-    padding: 11px 24px !important;
-    font-size: 14px !important;
-    font-weight: 600 !important;
-    box-shadow: 0 4px 12px rgba(255, 107, 0, 0.25) !important;
-    transition: all 0.2s ease !important;
-}
-.swal-botao:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(255, 107, 0, 0.35) !important;
-} */
 
 /* =========================================================
    SweetAlert - Smart Charger 2
@@ -1690,7 +1666,7 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
     padding: 3px;
 }
 
-.painel-header h3 {
+.painel-header h2 {
     margin: 0;
     color: #fff;
     text-shadow: 0 0 10px rgba(255, 255, 255, .35);
@@ -2433,23 +2409,6 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
     color: #fff !important;
 }
 
-/*======= Container dos cards das estações das torres=========*/
-/* .station-grid{
-        display: grid;
-        grid-template-columns:
-        repeat(3, minmax(320px, 1fr));
-        gap: 24px;
-        justify-content: center;
-    } */
-
-/*======= Container dos cards =========*/
-/* .station-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(320px, 1fr));
-    gap: 10px;
-    justify-content: center;
-} */
-
 .station-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3040,6 +2999,143 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
 @media (max-width: 650px) {
     .station-grid {
         grid-template-columns: 1fr;
+    }
+
+    .sessao-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-registrar {
+        width: 100%;
+    }
+
+      #btnConsultar {
+        width: 100%;
+    }
+
+    .search-box {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .search-box .box,
+    .search-box .veiculo-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 14px 10px;
+        gap: 16px;
+    }
+
+    /* Informações do veículo */
+    .veiculo-card {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .veiculo-foto img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .veiculo-info {
+        min-width: 0;
+    }
+
+    .veiculo-nome {
+        font-size: 1.2rem;
+    }
+
+    .veiculo-detalhes,
+    .veiculo-cif,
+    .veiculo-carro,
+    .veiculo-mensagem {
+        font-size: 1rem;
+        gap: 8px;
+    }
+
+    .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 15px 0;
+        padding: 5px;
+    }
+
+    .kpi-card {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .painel-header h2 {
+        display: block;
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+    }
+
+    .painel-header h2 i {
+        display: inline-block;
+        vertical-align: middle;
+        margin-left: 4px;
+        transform: translateX(-4px);
+    }
+
+    .painel-header .acoes {
+        flex-shrink: 0;
+        gap: 6px;
+    }
+
+    .painel-header .acoes button {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        padding: 0;
+        font-size: 0.85rem;
+    }
+
+    #listaMovimentacoes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .mov-item {
+        min-width: 0;
+        padding: 8px;
+    }
+
+    .stations-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .carregamento {
+        width: 100%;
+        padding-left: 0;
+        text-align: center;
+    }
+
+    .stations-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .stations-header p {
+        font-size: 14px;
+    }
+
+    .title {
+        margin-bottom: 10px;
+        padding: 20px;
+    }
+
+    .title span {
+        font-size: 36px;
+    }
+
+    .footer {
+        margin-top: 35px;
+        padding: 15px 10px;
     }
 }
 

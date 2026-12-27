@@ -195,7 +195,7 @@ function abrirDetalhes(botao) {
     }
 
     // ========================================================
-    //              EStado padrão do botão
+    //              Estado padrão do botão
     // ========================================================
     botaoModal.className =
         "status livre";

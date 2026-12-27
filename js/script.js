@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         const areasProtegidas = document.querySelectorAll(
-            '.acessibilidade, #atalhoSair, #linkAlertas, .painel-movimentacoes, #estacoes, .btn-logout, .top, .main'
+            '.acessibilidade, #atalhoSair, #linkAlertas, .dashboard, .painel-movimentacoes, #estacoes, .btn-logout'
         );
 
         areasProtegidas.forEach(area => {
