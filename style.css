@@ -2980,7 +2980,8 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
     .sidebar {
         background: var(--fundo-sidebar);
         position: fixed;
-        top: 90px;
+         top: 120px;
+    height: calc(100vh - 120px);
         left: -280px;
         width: 280px;
         height: 100vh;
