@@ -684,3 +684,42 @@ document.addEventListener("keydown", (e) => {
         .querySelector(".btn-registrar")
         ?.click();
 });
+
+// ===========================================
+// Proteção no input de hora para o usuário 
+// não inserir horários antes da hora atual 
+// ===========================================
+function validarHorario(input) {
+    if (!input.value) return;
+
+    const agora = new Date();
+
+    const horaAtual = agora.getHours() * 60 + agora.getMinutes();
+
+    const [horas, minutos] = input.value.split(":").map(Number);
+    const horaSelecionada = horas * 60 + minutos;
+
+    if(horaSelecionada < horaAtual) {
+        Swal.fire({
+            icon: "warning",
+            title: "Horário inválido!",
+            text: "Não é permitido selecionar um horário anterior ao atual",
+            confirmButtonColor: "#ff6600",
+            confirmButtonText: 'Entendi',
+            customClass: {
+                confirmButton: 'horario-invalido'
+            },
+            background: '#1e293b',
+            color: '#ffffff'
+
+        });
+
+        input.value = "";
+    }
+}
+
+["horaChegada", "horaCargaInicial", "horaFinal"].forEach(id => {
+    document.getElementById(id)?.addEventListener("change", function () {
+        validarHorario(this);
+    });
+});

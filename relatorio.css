@@ -2710,36 +2710,13 @@ html {
         font-size: 1.5rem;
     }
 
-    #tabelaHistorico {
+     #tabelaHistorico {
         height: auto;
         max-height: 500px;
     }
-
-    .footer {
-       margin-top: 35px;
-        padding: 15px 10px 75px;
-    }
-
-    .copyright {
-        font-size: .8rem;
-        white-space: nowrap;
-    }
-
-    .top {
-        left: 50%;
-        right: auto;
-        bottom: 15px;
-        width: 48px;
-        height: 48px;
-        transform: translateX(-50%);
-    }
-
-    .top:hover {
-        transform: translate(-50%, -4px);
-    }
 }
 
-
+   
 
 
 

@@ -230,6 +230,14 @@
                     <div class="abert-recarga">
                         <div class="sessao-grid">
                             <!-- ====== Etapa 1 Aberto ======== -->
+                            <div class="separador-etapa">
+                                <span class="numero-etapa">01</span>
+                                <span>Chegada do Veículo</span>
+                                <i class="bi bi-ev-front empty"></i>
+                                <i class="bi bi-battery empty"></i>
+                                <span class="status-etapa1">Aberto</span>
+                            </div>
+
                             <div class="campo">
                                 <label>Manobrista entrada</label>
                                 <select name="manobrista" id="manobristaEntrada">
@@ -414,6 +422,14 @@
                             </div>
 
                             <!-- ========= Etapa 2 carregando ========= -->
+                            <div class="separador-etapa">
+                                <span class="numero-etapa">02</span>
+                                <span>Iniciando Recarga</span>
+                                <i class="bi bi-ev-front charger"></i>
+                                <i class="bi bi-battery-charging charger"></i>
+                                <span class="status-etapa2">Carregando</span>
+                            </div>
+
                             <div class="campo">
                                 <label>Hora Carga inicial</label>
                                 <input type="time" id="horaCargaInicial">
@@ -426,6 +442,13 @@
                             </div>
 
                             <!-- ======= Etapa 3 concluida ====== -->
+                            <div class="separador-etapa">
+                                <span class="numero-etapa">03</span>
+                                <span>Conclusão da Recarga</span>
+                                <i class="bi bi-ev-front fuller"></i>
+                                <i class="bi bi-battery-full fuller"></i>
+                                <span class="status-etapa3">Concluído</span>
+                            </div>
                             <div class="campo">
                                 <label>Manobrista Saída</label>
                                 <select id="manobristaSaida">

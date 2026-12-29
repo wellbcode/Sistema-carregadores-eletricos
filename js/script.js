@@ -276,6 +276,10 @@ if (usuarioLogado?.tipo === 'operador') {
                 text: 'Seu perfil não possui permissão para acessar os Relatórios.',
                 confirmButtonText: 'Entendi',
                 confirmButtonColor: '#ff6b00',
+                customClass: {
+                    confirmButton: 'btn-autenticacao'
+                },
+
                 background: '#1e293b',
                 color: '#ffffff'
             });
