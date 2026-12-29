@@ -3103,11 +3103,8 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
         grid-template-columns: 1fr;
     }
 
-    .btn-registrar {
-        width: 100%;
-    }
-
-      #btnConsultar {
+    .btn-registrar,
+    #btnConsultar {
         width: 100%;
     }
 
@@ -3129,15 +3126,22 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
     .veiculo-card {
         padding: 14px;
         gap: 12px;
+        align-items: center;
+    }
+
+    .veiculo-info {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .veiculo-foto {
+        flex-shrink: 0;
     }
 
     .veiculo-foto img {
         width: 90px;
         height: 90px;
-    }
-
-    .veiculo-info {
-        min-width: 0;
+        object-fit: cover;
     }
 
     .veiculo-nome {
@@ -3150,6 +3154,7 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
     .veiculo-mensagem {
         font-size: 1rem;
         gap: 8px;
+        white-space: nowrap;
     }
 
     .kpis {
