@@ -2982,13 +2982,13 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
     .sidebar {
         background: var(--fundo-sidebar);
         position: fixed;
-        top: 0;
+        top: 120px;
         left: -280px;
         width: 280px;
         height: 100vh;
         margin-top: 0;
         overflow-y: auto;
-        z-index: 10000;
+        z-index: 10001;
         transition: left .3s ease;
     }
 
