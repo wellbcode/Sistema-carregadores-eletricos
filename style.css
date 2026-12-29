@@ -2987,7 +2987,7 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
         height: 100vh;
         margin-top: 0;
         overflow-y: auto;
-        z-index: 1000;
+        z-index: 10001;
         transition: left .3s ease;
     }
 
@@ -3024,7 +3024,6 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
         min-height: 120px;
         margin-bottom: 0;
     }
-
 
     .welcome {
         min-width: 0;
