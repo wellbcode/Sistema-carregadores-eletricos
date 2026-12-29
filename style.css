@@ -364,7 +364,7 @@ body::before {
     border: none;    
     opacity: .7;
     /* box-shadow: 3px 3px 3px rgb(0, 0, 0) ; */
- }
+}
 
 /* Bordas animadas do menu */
 .enviar span {
@@ -401,7 +401,7 @@ body::before {
     background: linear-gradient(180deg, transparent,#fff);
     animation: btn-anim2 1s linear infinite;
     animation-delay: .25s ;
-    }
+}
 
 @keyframes btn-anim2 {
     0% {
@@ -476,7 +476,7 @@ body::before {
     top: 0;
     left: 0;
     right: 0;
-    z-index: 9999;
+    z-index: 900;
     height: 90px;
     width: 100%;
     background: linear-gradient(135deg, rgba(0, 35, 55, .90), rgba(0, 70, 110, .82), rgba(0, 25, 40, .90));
