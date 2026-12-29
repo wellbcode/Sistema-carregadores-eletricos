@@ -3010,12 +3010,12 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
         padding: 15px;
     }
 
-     .topbar{
+    .topbar{
         padding: 0 12px;
         height: 70px;
     }
 
-     .welcome p{
+    .welcome p{
         font-size:12px;
     }
 
@@ -3053,6 +3053,10 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
         align-items:center;
         justify-content:center;
         margin-right:0;
+    }
+
+    .logo {
+        margin-bottom: 0;
     }
 
     .logo h2{
