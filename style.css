@@ -3006,24 +3006,39 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
 
     .main {
         width: 100%;
+        margin-top: 120px;
         margin-left: 0;
         padding: 15px;
     }
 
    .topbar {
-        padding: 12px 15px;
-        min-height: 90px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "logo right"
+            "left left";
+        align-items: center;
+        row-gap: 8px;
+        padding: 10px 12px;
         height: auto;
-        margin-bottom: 10px;
+        min-height: 120px;
+        margin-bottom: 0;
     }
 
-    .welcome p{
-        font-size:12px;
+
+    .welcome {
+        min-width: 0;
     }
 
-    .welcome h1{
-        font-size:16px;
+    .welcome h1 {
+        font-size: 15px;
+        white-space: nowrap;
     }
+
+    .welcome p {
+        display: none;
+    }
+
 
     .acessibilidade{
         display: none;
@@ -3070,10 +3085,23 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
         height:40px;
     }
 
-    .topbar-right{
-        gap:12px;
+    .topbar > .logo {
+      grid-area: logo;
+        margin: 0;
     }
 
+    .topbar-left {
+        grid-area: left;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+    }
+
+    .topbar-right {
+        grid-area: right;
+        gap: 12px;
+    }
+    
     .notification i{
         font-size:22px;
     }
@@ -3083,11 +3111,7 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
         height:40px;
     }
 
-    .main{
-        margin-top:70px;
-    }
-
-     .top {
+    .top {
         position: static;
         margin: 20px auto 0;
     }
