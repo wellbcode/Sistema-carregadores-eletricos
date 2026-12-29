@@ -3155,7 +3155,7 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
     .veiculo-cif,
     .veiculo-carro,
     .veiculo-mensagem {
-        font-size: .95rem;
+        font-size: .90rem;
         gap: 8px;
         line-height: 1.4;
         white-space: normal;
