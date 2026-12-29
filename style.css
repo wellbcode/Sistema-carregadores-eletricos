@@ -3162,6 +3162,37 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
         overflow-wrap: anywhere;
     }
 
+            /* Manobristas e registro de recarga */
+        .abert-recarga {
+            width: 100%;
+        }
+
+        .separador-etapa {
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .campo {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .campo select,
+        .campo input {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .sessao-footer {
+            width: 100%;
+        }
+
     .kpis {
         grid-template-columns: repeat(1, minmax(0, 1fr));
         gap: 12px;
