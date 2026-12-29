@@ -3124,17 +3124,19 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
 
     /* Informações do veículo */
     .veiculo-card {
-        padding: 14px;
-        gap: 12px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 90px;
         align-items: center;
+        gap: 10px;
+        padding: 14px;
     }
 
     .veiculo-info {
         min-width: 0;
-        flex: 1;
     }
 
     .veiculo-foto {
+        width: 90px;
         flex-shrink: 0;
     }
 
@@ -3145,18 +3147,18 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
     }
 
     .veiculo-nome {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
     }
 
     .veiculo-detalhes,
     .veiculo-cif,
     .veiculo-carro,
     .veiculo-mensagem {
-        font-size: 1rem;
+        font-size: .9rem;
         gap: 8px;
-        white-space: nowrap;
+        white-space: normal;
+        overflow-wrap: break-word;
     }
-
     .kpis {
         grid-template-columns: repeat(1, minmax(0, 1fr));
         gap: 12px;
