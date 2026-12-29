@@ -3010,9 +3010,10 @@ Seção dos KPIs (Cards com Dados de status dos carregadores)
         padding: 15px;
     }
 
-    .topbar{
-        padding: 0 12px;
-        height: 70px;
+   .topbar {
+        padding: 12px;
+        min-height: 90px;
+        height: auto;
     }
 
     .welcome p{
